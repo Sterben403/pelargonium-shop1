@@ -12,7 +12,7 @@ from sqlalchemy.exc import OperationalError, SQLAlchemyError
 
 from . import config
 from .db import Base, SessionLocal, engine
-from .routers import admin, public, tilda
+from .routers import admin, chat, public, tilda
 from .seed import seed_if_empty
 
 log = logging.getLogger("pelargonium")
@@ -54,6 +54,7 @@ app.include_router(public.router)
 app.include_router(admin.router)
 app.include_router(admin.protected)
 app.include_router(tilda.router)
+app.include_router(chat.router)
 
 config.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=config.UPLOAD_DIR), name="uploads")
