@@ -75,6 +75,47 @@ def test_add_missing_fills_up_an_old_catalog_without_touching_existing_rows(clie
     assert variety_by_name(client, "Lord Bute")["price"] == 4444
 
 
+def suggest(client, q, **params):
+    r = client.get("/api/suggest", params={"q": q, **params})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_suggestions_find_varieties_despite_typos_and_cyrillic(client):
+    for q in ("Vanc", "vancuver", "ванкувер"):
+        first = suggest(client, q)[0]
+        assert (first["kind"], first["label"]) == ("variety", "Vancouver Centennial"), q
+        assert first["type"] == "star" and first["photo_url"].startswith("https://")
+    assert suggest(client, "мон блан")[0]["label"] == "Mont Blanc"
+    assert {s["label"] for s in suggest(client, "great bal")} >= {
+        "Great Balls of Fire Burgundy", "Great Balls of Fire Lavender"}
+
+
+def test_suggestions_offer_types_and_colours_in_the_chosen_language(client):
+    assert suggest(client, "ампель")[0] == {"kind": "type", "value": "ivy", "label": "Плющелистная", "score": 1.0,
+                                           "type": None, "color": None, "photo_url": None}
+    assert suggest(client, "фиол")[0]["value"] == "purple"
+    assert suggest(client, "pink", lang="en")[0]["label"] == "Pink"
+    assert suggest(client, "қызғылт", lang="kk")[0]["label"] == "Қызғылт"
+
+
+def test_suggestions_need_two_letters_and_skip_nonsense(client):
+    assert suggest(client, "р") == []
+    assert suggest(client, "  ") == []
+    assert suggest(client, "xyzq") == []
+    assert len(suggest(client, "ro", limit=3)) == 3
+    assert sum(s["kind"] != "variety" for s in suggest(client, "ro")) <= 2
+    assert client.get("/api/suggest", params={"q": "ro", "limit": 50}).status_code == 422
+
+
+def test_catalog_search_falls_back_to_fuzzy_match(client):
+    names = [v["name"] for v in client.get("/api/varieties", params={"q": "ванкувер"}).json()]
+    assert names == ["Vancouver Centennial"]
+    # an exact substring still wins over fuzzy matches
+    assert [v["name"] for v in client.get("/api/varieties", params={"q": "LORD"}).json()] == ["Lord Bute"]
+    assert client.get("/api/varieties", params={"q": "xyzq"}).json() == []
+
+
 def test_unknown_filter_value_is_rejected(client):
     assert client.get("/api/varieties", params={"type": "tulip"}).status_code == 422
 
