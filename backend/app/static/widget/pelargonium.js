@@ -17,9 +17,9 @@
   var TYPES = ['zonal', 'rosebud', 'ivy', 'star', 'regal', 'angel'];
   var COLORS = { pink: '#ec8fb0', red: '#d9192c', white: '#ffffff', purple: '#9b59b6', salmon: '#f4876a' };
   var EXTRA = {
-    ru: { loading: 'Загружаем каталог…', errLoad: 'Не удалось загрузить каталог.', retry: 'Повторить', errServer: 'Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.', careLink: 'Памятка по уходу' },
-    kk: { loading: 'Каталог жүктелуде…', errLoad: 'Каталогты жүктеу мүмкін болмады.', retry: 'Қайталау', errServer: 'Өтінімді жіберу мүмкін болмады. Қайталап көріңіз немесе бізге қоңырау шалыңыз.', careLink: 'Күтім жадынамасы' },
-    en: { loading: 'Loading the catalog…', errLoad: 'Could not load the catalog.', retry: 'Retry', errServer: 'Could not send your request. Please try again or call us.', careLink: 'Care guide' }
+    ru: { loading: 'Загружаем каталог…', errLoad: 'Не удалось загрузить каталог.', retry: 'Повторить', errServer: 'Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.', careLink: 'Памятка по уходу', sType: 'тип', sColor: 'цвет' },
+    kk: { loading: 'Каталог жүктелуде…', errLoad: 'Каталогты жүктеу мүмкін болмады.', retry: 'Қайталау', errServer: 'Өтінімді жіберу мүмкін болмады. Қайталап көріңіз немесе бізге қоңырау шалыңыз.', careLink: 'Күтім жадынамасы', sType: 'түрі', sColor: 'түсі' },
+    en: { loading: 'Loading the catalog…', errLoad: 'Could not load the catalog.', retry: 'Retry', errServer: 'Could not send your request. Please try again or call us.', careLink: 'Care guide', sType: 'type', sColor: 'colour' }
   };
 
   var store = {
@@ -32,7 +32,7 @@
   var showSwitch = script.dataset.langSwitch !== 'false';
   var state = { q: '', type: '', colors: [], stock: false, sort: 'default' };
   var list = [], known = {}, cart = store.get('cart', {}), view = 'cart', draft = null, lastOrder = null, modalId = null, modalQty = 1;
-  var root, el = {};
+  var root, el = {}, timer;  // timer: debounce of the catalog search
 
   function t(k) { return (EXTRA[lang] && EXTRA[lang][k]) || (T[lang] && T[lang][k] != null ? T[lang][k] : T.ru[k]); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -66,7 +66,7 @@
 .psw-cartbtn{position:fixed;right:20px;bottom:20px;z-index:9990;box-shadow:0 6px 20px rgba(0,0,0,.18);border-radius:999px;padding:12px 18px}\
 .psw-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:999px;background:var(--p);font-size:12px;padding:0 6px}\
 .psw-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:20px}\
-.psw-filters input[type=search],.psw-filters select{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;min-width:0}.psw-filters input[type=search]{flex:1 1 200px}\
+.psw-filters input[type=search],.psw-filters select{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;min-width:0}.psw-search{position:relative;flex:1 1 200px;display:flex}.psw-search input[type=search]{flex:1;width:100%}.psw-sugg{position:absolute;top:calc(100% + 4px);left:0;right:0;min-width:min(360px,calc(100vw - 48px));z-index:60;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(40,30,20,.14);padding:4px;max-height:360px;overflow:auto}.psw-si{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:14px}.psw-si.on{background:var(--gs)}.psw-si img,.psw-si .psw-sic{width:32px;height:32px;border-radius:8px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--ps);font-size:16px}.psw-si b{font-weight:700}.psw-si .psw-meta{margin-left:auto;font-size:12px;white-space:nowrap}\
 .psw-chips{display:flex;gap:6px;flex-wrap:wrap}.psw-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px}\
 .psw-chip.on{border-color:var(--g);background:var(--gs);color:var(--g);font-weight:600}.psw-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}\
 .psw-check{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}\
@@ -105,7 +105,8 @@
     root.innerHTML =
       '<div class="psw-top"><div class="psw-langs" ' + (showSwitch ? '' : 'hidden') + '>' +
       LANGS.map(function (l) { return '<button data-l="' + l + '">' + (l === 'kk' ? 'KZ' : l.toUpperCase()) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="psw-filters"><input type="search" data-r="q"><select data-r="type"></select><div class="psw-chips" data-r="colors"></div>' +
+      '<div class="psw-filters"><div class="psw-search"><input type="search" data-r="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false">' +
+      '<div class="psw-sugg" data-r="sugg" role="listbox" hidden></div></div><select data-r="type"></select><div class="psw-chips" data-r="colors"></div>' +
       '<label class="psw-check"><input type="checkbox" data-r="stock"> <span data-r="stockLbl"></span></label><select data-r="sort"></select></div>' +
       '<div class="psw-grid" data-r="grid"></div>' +
       '<button class="psw-btn psw-cartbtn" data-r="cartBtn"><span data-r="cartLbl"></span><span class="psw-badge" data-r="count">0</span></button>' +
@@ -123,12 +124,20 @@
     root.querySelector('.psw-langs').addEventListener('click', function (e) {
       var l = e.target.dataset.l; if (!l) return;
       if (view === 'form') saveDraft();
-      lang = l; store.set('lang', l); renderStatic(); renderGrid(); renderCount();
+      lang = l; store.set('lang', l); hideSuggestions(); renderStatic(); renderGrid(); renderCount();
       if (el.drawer.classList.contains('open')) renderCart();
       if (modalId) renderModal();
     });
-    var timer;
-    el.q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = el.q.value; load(); }, 250); });
+    el.q.addEventListener('input', function () {
+      clearTimeout(timer); timer = setTimeout(function () { state.q = el.q.value; load(); }, 250);
+      askSuggestions();
+    });
+    el.q.addEventListener('keydown', suggestKeys);
+    el.q.addEventListener('focus', askSuggestions);
+    el.q.addEventListener('blur', function () { setTimeout(hideSuggestions, 150); });
+    // keep focus in the search box while an item is clicked
+    el.sugg.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    el.sugg.addEventListener('click', function (e) { var i = e.target.closest('.psw-si'); if (i) chooseSuggestion(+i.dataset.i); });
     el.type.addEventListener('change', function () { state.type = el.type.value; load(); });
     el.sort.addEventListener('change', function () { state.sort = el.sort.value; load(); });
     el.stock.addEventListener('change', function () { state.stock = el.stock.checked; load(); });
@@ -211,6 +220,68 @@
         '<div class="psw-body"><h3>' + esc(v.name) + '</h3><div class="psw-meta">' + esc(t('types')[v.type]) + ' · ' + esc(t('colors')[v.color]) + '</div>' +
         '<div class="psw-price">' + money(v.price) + '<button class="psw-btn sm" data-act="add" data-id="' + v.id + '"' + (v.stock <= 0 ? ' disabled' : '') + '>' + esc(t('addToCart')) + '</button></div></div></article>';
     }).join('');
+  }
+
+  /* ---------------- search suggestions (as in a search engine) ---------------- */
+  // the server ranks varieties, types and colours by character 2–3-gram similarity, so typos and Cyrillic work too
+  var sugg = [], suggActive = -1, suggSeq = 0, suggTimer;
+  function askSuggestions() {
+    clearTimeout(suggTimer);
+    var q = el.q.value.trim();
+    if (q.length < 2) { hideSuggestions(); return; }
+    suggTimer = setTimeout(function () {
+      var seq = ++suggSeq;
+      api('/api/suggest?' + new URLSearchParams({ q: q, lang: lang })).then(function (r) {
+        if (seq !== suggSeq || document.activeElement !== el.q) return;  // outdated answer or the box lost focus
+        sugg = r.status === 200 ? r.body : []; suggActive = -1; renderSuggestions(q);
+      }).catch(hideSuggestions);
+    }, 120);
+  }
+  function mark(label, q) {
+    var i = label.toLowerCase().indexOf(q.toLowerCase());
+    return i < 0 ? esc(label) : esc(label.slice(0, i)) + '<b>' + esc(label.slice(i, i + q.length)) + '</b>' + esc(label.slice(i + q.length));
+  }
+  function renderSuggestions(q) {
+    if (!sugg.length) { hideSuggestions(); return; }
+    el.sugg.innerHTML = sugg.map(function (s, i) {
+      var icon, meta;
+      if (s.kind === 'variety') {
+        icon = photo(s) ? '<img src="' + esc(photo(s, true)) + '" alt="">' : '<span class="psw-sic">🌸</span>';
+        meta = t('types')[s.type] + ' · ' + t('colors')[s.color];
+      } else if (s.kind === 'color') {
+        icon = '<span class="psw-sic"><span class="psw-dot" style="width:16px;height:16px;background:' + COLORS[s.value] + '"></span></span>';
+        meta = t('sColor');
+      } else { icon = '<span class="psw-sic">🌿</span>'; meta = t('sType'); }
+      return '<div class="psw-si' + (i === suggActive ? ' on' : '') + '" role="option" data-i="' + i + '">' + icon + '<span>' + mark(s.label, q) + '</span><span class="psw-meta">' + esc(meta) + '</span></div>';
+    }).join('');
+    el.sugg.hidden = false; el.q.setAttribute('aria-expanded', 'true');
+  }
+  function hideSuggestions() { clearTimeout(suggTimer); suggSeq++; sugg = []; suggActive = -1; el.sugg.hidden = true; el.q.setAttribute('aria-expanded', 'false'); }
+  function suggestKeys(e) {
+    if (e.key === 'Escape' && !el.sugg.hidden) { e.preventDefault(); e.stopPropagation(); hideSuggestions(); return; }
+    if (e.key === 'Enter') {
+      if (!el.sugg.hidden && suggActive >= 0) { e.preventDefault(); chooseSuggestion(suggActive); return; }
+      hideSuggestions(); clearTimeout(timer); state.q = el.q.value; load(); return;
+    }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && sugg.length && !el.sugg.hidden) {
+      e.preventDefault();
+      suggActive = (suggActive + (e.key === 'ArrowDown' ? 1 : -1) + sugg.length + 1) % (sugg.length + 1);
+      if (suggActive === sugg.length) suggActive = -1;  // one more step returns to the typed text
+      renderSuggestions(el.q.value.trim());
+    }
+  }
+  function chooseSuggestion(i) {
+    var s = sugg[i]; if (!s) return;
+    hideSuggestions(); clearTimeout(timer);
+    if (s.kind === 'variety') {
+      el.q.value = state.q = s.label; load();
+      if (known[s.value]) openModal(+s.value);
+    } else {
+      el.q.value = state.q = '';
+      if (s.kind === 'type') { state.type = el.type.value = s.value; }
+      else if (state.colors.indexOf(s.value) < 0) { state.colors.push(s.value); renderColors(); }
+      load();
+    }
   }
 
   /* ---------------- product modal ---------------- */

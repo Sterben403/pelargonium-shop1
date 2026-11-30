@@ -33,6 +33,16 @@ class PhotoCredit(BaseModel):
     source_url: str | None = None
 
 
+class Suggestion(BaseModel):
+    kind: Literal["variety", "type", "color"]
+    value: str  # variety id, or the type / colour code to filter by
+    label: str
+    score: float
+    type: FlowerType | None = None
+    color: Color | None = None
+    photo_url: str | None = None
+
+
 class VarietyOut(BaseModel):
     id: int
     name: str
