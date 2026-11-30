@@ -1,7 +1,10 @@
-"""Initial catalog: 15 varieties with Wikimedia Commons photos.
+"""Initial catalog: 50 varieties with Wikimedia Commons photos.
 
 Runs automatically on first start (empty database). Manual reset:
     python -m app.seed --reset
+Add varieties that are new in seed_data.json to an already filled database
+(matched by name; existing rows, prices, stock and orders stay untouched):
+    python -m app.seed --add-missing
 """
 import json
 import sys
@@ -18,10 +21,22 @@ FIELDS = ("name", "type", "color", "price", "stock", "desc_ru", "desc_kk", "desc
           "photo_url", "photo_author", "photo_license", "photo_source")
 
 
+def _seed_rows() -> list[dict]:
+    return json.loads(SEED_FILE.read_text(encoding="utf-8"))
+
+
 def seed_if_empty(db: Session) -> int:
     if db.scalar(select(func.count()).select_from(Variety)):
         return 0
-    rows = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    rows = _seed_rows()
+    db.add_all(Variety(**{k: row[k] for k in FIELDS}) for row in rows)
+    db.commit()
+    return len(rows)
+
+
+def add_missing(db: Session) -> int:
+    existing = set(db.scalars(select(Variety.name)))
+    rows = [row for row in _seed_rows() if row["name"] not in existing]
     db.add_all(Variety(**{k: row[k] for k in FIELDS}) for row in rows)
     db.commit()
     return len(rows)
@@ -32,4 +47,7 @@ if __name__ == "__main__":
         Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     with SessionLocal() as session:
-        print(f"seeded {seed_if_empty(session)} varieties")
+        if "--add-missing" in sys.argv:
+            print(f"added {add_missing(session)} missing varieties")
+        else:
+            print(f"seeded {seed_if_empty(session)} varieties")
