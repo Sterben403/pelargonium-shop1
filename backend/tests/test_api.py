@@ -17,7 +17,7 @@ def order_payload(**overrides):
 
 def test_catalog_lists_seeded_varieties(client):
     items = client.get("/api/varieties").json()
-    assert len(items) == 15
+    assert len(items) == 50
     first = items[0]
     assert first["name"] == "Apple Blossom Rosebud"
     assert set(first["description"]) == {"ru", "kk", "en"}
@@ -39,6 +39,40 @@ def test_catalog_filters_and_sorting(client):
 
     prices = [v["price"] for v in client.get("/api/varieties", params={"sort": "price_asc"}).json()]
     assert prices == sorted(prices)
+
+
+def test_seed_data_is_consistent():
+    from app.models import COLORS, FLOWER_TYPES
+    from app.seed import _seed_rows
+
+    rows = _seed_rows()
+    assert len({r["slug"] for r in rows}) == len({r["name"] for r in rows}) == len(rows)
+    assert {r["type"] for r in rows} == set(FLOWER_TYPES)  # no empty type filter
+    assert {r["color"] for r in rows} == set(COLORS)  # no empty colour filter
+    for r in rows:
+        assert 1000 <= r["price"] <= 5000 and r["stock"] >= 0, r["slug"]
+        assert all(r[f"desc_{lang}"] for lang in ("ru", "kk", "en")), r["slug"]
+        assert r["photo_url"].startswith("https://upload.wikimedia.org/") and "/960px-" in r["photo_url"], r["slug"]
+        assert r["photo_source"].startswith("https://commons.wikimedia.org/wiki/File:"), r["slug"]
+        assert r["photo_author"] and r["photo_license"].startswith(("CC", "Public domain")), r["slug"]
+
+
+def test_add_missing_fills_up_an_old_catalog_without_touching_existing_rows(client):
+    from sqlalchemy import delete, select
+
+    from app.db import SessionLocal
+    from app.models import Variety
+    from app.seed import add_missing
+
+    with SessionLocal() as db:  # imitate a database seeded with the old 15 varieties
+        db.execute(delete(Variety).where(Variety.id > 15))
+        db.scalars(select(Variety).where(Variety.name == "Lord Bute")).one().price = 4444
+        db.commit()
+        assert add_missing(db) == 35
+        assert add_missing(db) == 0
+    items = client.get("/api/varieties").json()
+    assert len(items) == 50
+    assert variety_by_name(client, "Lord Bute")["price"] == 4444
 
 
 def test_unknown_filter_value_is_rejected(client):

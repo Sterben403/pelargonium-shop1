@@ -33,7 +33,7 @@ def page(browser):
 def test_buyer_orders_with_courier_and_sees_order_number(page):
     page.goto(f"{BASE_URL}/demo")
     cards = page.locator(".psw-card")
-    expect(cards).to_have_count(15)
+    expect(cards).to_have_count(50)
 
     # filter: only rosebud varieties
     page.locator("select[data-r=type]").select_option("rosebud")
