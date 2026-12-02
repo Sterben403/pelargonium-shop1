@@ -42,8 +42,24 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql+psycopg://pelargonium:pelargonium@db:5432/pelargonium
+      # AI care chat: AI_CHAT_ENABLED=true docker compose --profile ai up -d
+      AI_CHAT_ENABLED: ${AI_CHAT_ENABLED:-false}
+      OLLAMA_URL: http://ollama:11434
     ports:
       - "127.0.0.1:8020:8000"  # reachable only from this computer
+
+  # Local language model for the AI care chat (optional, ~2 GB with qwen2.5:3b):
+  #   docker compose --profile ai up -d ollama
+  #   docker compose exec ollama ollama pull qwen2.5:3b
+  ollama:
+    image: ollama/ollama:latest
+    container_name: pelargonium-ollama
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
 
   # Availability monitoring of the demo stand: http://localhost:3001
   uptime-kuma:
@@ -60,3 +76,4 @@ services:
 volumes:
   pgdata:
   uptime:
+  ollama:

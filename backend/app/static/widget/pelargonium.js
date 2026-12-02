@@ -17,9 +17,18 @@
   var TYPES = ['zonal', 'rosebud', 'ivy', 'star', 'regal', 'angel'];
   var COLORS = { pink: '#ec8fb0', red: '#d9192c', white: '#ffffff', purple: '#9b59b6', salmon: '#f4876a' };
   var EXTRA = {
-    ru: { loading: 'Загружаем каталог…', errLoad: 'Не удалось загрузить каталог.', retry: 'Повторить', errServer: 'Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.', careLink: 'Памятка по уходу', sType: 'тип', sColor: 'цвет' },
-    kk: { loading: 'Каталог жүктелуде…', errLoad: 'Каталогты жүктеу мүмкін болмады.', retry: 'Қайталау', errServer: 'Өтінімді жіберу мүмкін болмады. Қайталап көріңіз немесе бізге қоңырау шалыңыз.', careLink: 'Күтім жадынамасы', sType: 'түрі', sColor: 'түсі' },
-    en: { loading: 'Loading the catalog…', errLoad: 'Could not load the catalog.', retry: 'Retry', errServer: 'Could not send your request. Please try again or call us.', careLink: 'Care guide', sType: 'type', sColor: 'colour' }
+    ru: { loading: 'Загружаем каталог…', errLoad: 'Не удалось загрузить каталог.', retry: 'Повторить', errServer: 'Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.', careLink: 'Памятка по уходу', sType: 'тип', sColor: 'цвет',
+      chatBtn: 'Спросить про уход', chatTitle: 'Консультант по уходу', chatSub: 'Отвечает ИИ — он может ошибаться', chatHello: 'Здравствуйте! Спросите, как ухаживать за пеларгонией или какой сорт выбрать.',
+      chatPh: 'Напишите вопрос…', chatSend: 'Отправить', chatBusy: 'Консультант сейчас отвечает на другой вопрос. Попробуйте через минуту.', chatOff: 'Консультант временно недоступен. Позвоните нам — поможем.',
+      chatQuick: ['Как правильно поливать?', 'Почему желтеют листья?', 'Какой сорт выбрать для балкона?'] },
+    kk: { loading: 'Каталог жүктелуде…', errLoad: 'Каталогты жүктеу мүмкін болмады.', retry: 'Қайталау', errServer: 'Өтінімді жіберу мүмкін болмады. Қайталап көріңіз немесе бізге қоңырау шалыңыз.', careLink: 'Күтім жадынамасы', sType: 'түрі', sColor: 'түсі',
+      chatBtn: 'Күтім туралы сұрау', chatTitle: 'Күтім бойынша кеңесші', chatSub: 'ЖИ жауап береді — ол қателесуі мүмкін', chatHello: 'Сәлеметсіз бе! Пеларгонияға қалай күтім жасау керектігін немесе қай сортты таңдауды сұраңыз.',
+      chatPh: 'Сұрағыңызды жазыңыз…', chatSend: 'Жіберу', chatBusy: 'Кеңесші қазір басқа сұраққа жауап беріп жатыр. Бір минуттан соң қайталап көріңіз.', chatOff: 'Кеңесші уақытша қолжетімсіз. Бізге қоңырау шалыңыз — көмектесеміз.',
+      chatQuick: ['Қалай дұрыс суару керек?', 'Жапырақтары неге сарғаяды?', 'Балконға қай сорт жақсы?'] },
+    en: { loading: 'Loading the catalog…', errLoad: 'Could not load the catalog.', retry: 'Retry', errServer: 'Could not send your request. Please try again or call us.', careLink: 'Care guide', sType: 'type', sColor: 'colour',
+      chatBtn: 'Ask about care', chatTitle: 'Care assistant', chatSub: 'Answered by AI — it can make mistakes', chatHello: 'Hello! Ask how to look after a pelargonium or which variety to choose.',
+      chatPh: 'Type your question…', chatSend: 'Send', chatBusy: 'The assistant is answering another question. Please try again in a minute.', chatOff: 'The assistant is unavailable right now. Call us and we will help.',
+      chatQuick: ['How should I water it?', 'Why are the leaves turning yellow?', 'Which variety suits a balcony?'] }
   };
 
   var store = {
@@ -94,6 +103,15 @@
 .psw-radio{display:flex;gap:8px}.psw-radio label{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-weight:500;display:flex;gap:8px;align-items:flex-start}.psw-radio label.on{border-color:var(--g);background:var(--gs)}\
 .psw-hint{font-size:12px;color:var(--mut)}.psw-ok{text-align:center;padding:30px 10px}.psw-num{font-size:28px;font-weight:800;color:var(--g);margin:8px 0}\
 .psw-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:10000;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.psw-toast.psw-show{opacity:1}\
+.psw-chatbtn{position:fixed;right:20px;bottom:84px;z-index:9990;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;font-weight:600;background:#fff;color:var(--g);box-shadow:0 6px 20px rgba(0,0,0,.16);display:flex;gap:8px;align-items:center}.psw-chatbtn:hover{background:var(--gs)}.psw-chatbtn[hidden]{display:none}\
+.psw-chat{position:fixed;right:20px;bottom:84px;z-index:9996;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(30,25,20,.25);display:none;flex-direction:column;overflow:hidden}.psw-chat.open{display:flex}\
+.psw-ch{background:var(--g);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.psw-ch b{display:block;font-size:15px}.psw-ch small{opacity:.8;font-size:12px}.psw-ch .psw-x{margin-left:auto;position:static;width:30px;height:30px;font-size:18px;color:var(--ink)}\
+.psw-cm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#faf8f5}\
+.psw-msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;word-wrap:break-word}.psw-msg.u{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:4px}.psw-msg.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}.psw-msg.err{align-self:center;background:#fff4dc;color:var(--warn);font-size:13px}\
+.psw-msg .psw-vlink{color:var(--p);font-weight:600;cursor:pointer;text-decoration:underline}.psw-typing:after{content:"\u25cf\u25cf\u25cf";letter-spacing:2px;color:var(--mut);animation:psw-blink 1s infinite}@keyframes psw-blink{50%{opacity:.3}}\
+.psw-cq{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#faf8f5}.psw-cq button{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer}\
+.psw-cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.psw-cf textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:96px}.psw-cf .psw-btn{padding:8px 12px}\
+@media (max-width:820px){.psw-chat{right:8px;left:8px;width:auto;bottom:76px}}\
 @media (max-width:820px){.psw-modal{display:block}.psw-modal .psw-img{min-height:0;height:300px}}';
 
   /* ---------------- skeleton ---------------- */
@@ -113,10 +131,14 @@
       '<div class="psw-ov" data-r="modalOv"><div class="psw-modal"><button class="psw-x" data-act="closeModal">×</button><div class="psw-img" data-r="mImg"></div><div class="psw-info" data-r="mInfo"></div></div></div>' +
       '<div class="psw-ov" data-r="cartOv"></div>' +
       '<aside class="psw-drawer" data-r="drawer"><div class="psw-dh"><h2 data-r="dTitle"></h2><button class="psw-x" style="position:static" data-act="closeCart">×</button></div><div class="psw-dc" data-r="dContent"></div></aside>' +
+      '<button class="psw-chatbtn" data-r="chatBtn" data-act="openChat" hidden><span>💬</span><span data-r="chatBtnLbl"></span></button>' +
+      '<section class="psw-chat" data-r="chat" role="dialog"><div class="psw-ch"><span style="font-size:22px">🌸</span><div><b data-r="chatTitle"></b><small data-r="chatSub"></small></div><button class="psw-x" data-act="closeChat" aria-label="close">×</button></div>' +
+      '<div class="psw-cm" data-r="chatLog" aria-live="polite"></div><div class="psw-cq" data-r="chatQuick"></div>' +
+      '<form class="psw-cf" data-r="chatForm"><textarea rows="1" data-r="chatInput" maxlength="1000"></textarea><button class="psw-btn" data-r="chatSend">➤</button></form></section>' +
       '<div class="psw-toast" data-r="toast"></div>';
     root.querySelectorAll('[data-r]').forEach(function (n) { el[n.dataset.r] = n; });
     // the floating cart and overlays must escape Tilda's block containers
-    [el.cartBtn, el.modalOv, el.cartOv, el.drawer, el.toast].forEach(function (n) { n.classList.add('psw'); document.body.appendChild(n); });
+    [el.cartBtn, el.chatBtn, el.chat, el.modalOv, el.cartOv, el.drawer, el.toast].forEach(function (n) { n.classList.add('psw'); document.body.appendChild(n); });
     bind();
   }
 
@@ -127,6 +149,7 @@
       lang = l; store.set('lang', l); hideSuggestions(); renderStatic(); renderGrid(); renderCount();
       if (el.drawer.classList.contains('open')) renderCart();
       if (modalId) renderModal();
+      renderChat();
     });
     el.q.addEventListener('input', function () {
       clearTimeout(timer); timer = setTimeout(function () { state.q = el.q.value; load(); }, 250);
@@ -144,7 +167,10 @@
     el.cartBtn.addEventListener('click', openCart);
     el.cartOv.addEventListener('click', closeCart);
     el.modalOv.addEventListener('click', function (e) { if (e.target === el.modalOv) closeModal(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeCart(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (modalId) closeModal(); else if (el.chat.classList.contains('open')) closeChat(); else closeCart(); } });
+    el.chatForm.addEventListener('submit', function (e) { e.preventDefault(); sendChat(el.chatInput.value); });
+    el.chatInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(el.chatInput.value); } });
+    el.chatQuick.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') sendChat(e.target.textContent); });
     // one delegated handler for all buttons with data-act
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]'); if (!b || !b.closest('.psw')) return;
@@ -156,6 +182,8 @@
       else if (a === 'retry') load();
       else if (a === 'closeModal') closeModal();
       else if (a === 'closeCart') closeCart();
+      else if (a === 'openChat') openChat();
+      else if (a === 'closeChat') closeChat();
       else if (a === 'mMinus') { modalQty = Math.max(1, modalQty - 1); renderModal(); }
       else if (a === 'mPlus') { modalQty = Math.min(known[modalId].stock, modalQty + 1); renderModal(); }
       else if (a === 'mAdd') { addToCart(modalId, modalQty); closeModal(); }
@@ -177,6 +205,8 @@
     el.sort.value = state.sort;
     el.stockLbl.textContent = t('onlyInStock');
     el.cartLbl.textContent = t('cart');
+    el.chatBtnLbl.textContent = t('chatBtn'); el.chatTitle.textContent = t('chatTitle'); el.chatSub.textContent = t('chatSub');
+    el.chatInput.placeholder = t('chatPh'); el.chatSend.title = t('chatSend');
     renderColors();
   }
   function renderColors() {
@@ -282,6 +312,72 @@
       else if (state.colors.indexOf(s.value) < 0) { state.colors.push(s.value); renderColors(); }
       load();
     }
+  }
+
+  /* ---------------- AI care assistant (chat on the right) ---------------- */
+  // shown only when the server says the model is ready; the answer streams in while the model writes it
+  var chat = [], chatBusy = false, chatNote = '', chatReady = false;
+  function openChat() { el.chat.classList.add('open'); el.chatBtn.hidden = true; renderChat(); el.chatInput.focus(); }
+  function closeChat() { el.chat.classList.remove('open'); el.chatBtn.hidden = !chatReady; }
+  function richText(text) {
+    var html = esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    // the first mention of each catalog variety opens its card
+    Object.keys(known).map(function (id) { return known[id]; })
+      .sort(function (a, b) { return b.name.length - a.name.length; })
+      .forEach(function (v) {
+        var name = esc(v.name), parts = html.split(/(<a [^>]*>.*?<\/a>)/);
+        for (var i = 0; i < parts.length; i += 2) {
+          var at = parts[i].indexOf(name);
+          if (at >= 0) {
+            parts[i] = parts[i].slice(0, at) + '<a class="psw-vlink" data-act="open" data-id="' + v.id + '">' + name + '</a>' + parts[i].slice(at + name.length);
+            break;
+          }
+        }
+        html = parts.join('');
+      });
+    return html;
+  }
+  function renderChat() {
+    if (!T) return;
+    el.chatLog.innerHTML = '<div class="psw-msg a">' + esc(t('chatHello')) + '</div>' + chat.map(function (m, i) {
+      var typing = m.role === 'assistant' && !m.content && chatBusy && i === chat.length - 1;
+      return '<div class="psw-msg ' + (m.role === 'user' ? 'u' : 'a') + (typing ? ' psw-typing' : '') + '">' +
+        (m.role === 'user' ? esc(m.content).replace(/\n/g, '<br>') : richText(m.content)) + '</div>';
+    }).join('') + (chatNote ? '<div class="psw-msg err">' + esc(chatNote) + '</div>' : '');
+    el.chatLog.scrollTop = el.chatLog.scrollHeight;
+    el.chatQuick.innerHTML = chat.length ? '' : t('chatQuick').map(function (q) { return '<button type="button">' + esc(q) + '</button>'; }).join('');
+    el.chatSend.disabled = chatBusy;
+  }
+  function sendChat(text) {
+    text = (text || '').trim();
+    if (!text || chatBusy) return;
+    el.chatInput.value = ''; chatNote = '';
+    chat.push({ role: 'user', content: text });
+    var reply = { role: 'assistant', content: '' };
+    chat.push(reply); chatBusy = true; renderChat();
+    var history = chat.slice(0, -1);
+    var fail = function (msg) {
+      if (!reply.content) { chat.splice(chat.length - 2, 2); el.chatInput.value = text; }  // the shopper can resend the question
+      chatNote = msg; chatBusy = false; renderChat();
+    };
+    fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) })
+      .then(function (r) {
+        if (r.status !== 200 || !r.body) {
+          return r.json().catch(function () { return {}; }).then(function (b) {
+            fail(b && b.detail && b.detail.code === 'assistant_busy' ? t('chatBusy') : t('chatOff'));
+          });
+        }
+        var reader = r.body.getReader(), dec = new TextDecoder();
+        var pump = function () {
+          return reader.read().then(function (part) {
+            if (part.done) { reply.content = reply.content.trim(); chatBusy = false; renderChat(); return; }
+            reply.content += dec.decode(part.value, { stream: true }); renderChat();
+            return pump();
+          });
+        };
+        return pump();
+      })
+      .catch(function () { if (reply.content) { chatBusy = false; renderChat(); } else fail(t('chatOff')); });
   }
 
   /* ---------------- product modal ---------------- */
@@ -462,7 +558,11 @@
       T = dict; renderStatic();
       // the cart may hold varieties hidden by current filters: load the full list once
       return api('/api/varieties').then(function (r) { if (r.status === 200) r.body.forEach(function (v) { known[v.id] = v; }); renderCount(); });
-    }).then(load).catch(function () {
+    }).then(function () {
+      // the assistant button appears only when the server has a model ready
+      api('/api/chat/status').then(function (r) { chatReady = !!(r.body && r.body.ready); el.chatBtn.hidden = !chatReady; }).catch(function () {});
+      return load();
+    }).catch(function () {
       el.grid.innerHTML = '<div class="psw-empty">Pelargonium Shop: API ' + esc(API) + ' недоступен / unavailable</div>';
     });
   }

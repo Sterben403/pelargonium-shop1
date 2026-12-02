@@ -34,6 +34,12 @@ TILDA_WEBHOOK_TOKEN = os.getenv("TILDA_WEBHOOK_TOKEN", "dev-tilda-token")
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "8"))
 # Commit the running build was made from (set by the Docker image build in CI)
 # Render passes the deployed commit as RENDER_GIT_COMMIT
+# AI care assistant: a chat where shoppers ask about care and varieties; a local model (Ollama) answers.
+# Off by default (the hosted site has no model): the widget then hides the chat button.
+AI_CHAT_ENABLED = os.getenv("AI_CHAT_ENABLED", "false").lower() == "true"
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+AI_MODEL = os.getenv("AI_MODEL", "qwen2.5:3b")
+AI_TIMEOUT_S = float(os.getenv("AI_TIMEOUT_S", "120"))
 VERSION = os.getenv("APP_VERSION") or os.getenv("RENDER_GIT_COMMIT") or "dev"
 IS_PRODUCTION = os.getenv("APP_ENV") == "production"
 
