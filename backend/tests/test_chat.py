@@ -49,7 +49,7 @@ def test_model_gets_shop_care_guide_catalog_and_the_conversation(client, model):
     assert "Сейчас в наличии: Scarlet Ivy (2500 ₸, красная)" in system["content"]
     assert not any(f"{{{k}}}" in system["content"] for k in ("examples", "care", "delivery", "catalog"))
     assert [m["role"] for m in messages[1:]] == ["user", "assistant", "user"]
-    assert messages[-1]["content"] == "А какие из них красные?"
+    assert messages[-1]["content"].startswith("А какие из них красные?")
 
 
 def test_catalog_in_the_prompt_follows_the_database(client, model, admin):
@@ -119,3 +119,48 @@ def test_status_reports_ready_only_when_the_model_is_pulled(client, monkeypatch)
     assert client.get("/api/chat/status").json() == {"enabled": True, "ready": False}
     monkeypatch.setattr(ai_chat.httpx, "get", lambda *a, **k: Tags([config.AI_MODEL]))
     assert client.get("/api/chat/status").json() == {"enabled": True, "ready": True}
+
+
+def hint_sent(model):
+    question = model[0][-1]["content"]
+    return question.split("\n\n", 1)[1] if "\n\n" in question else None
+
+
+def test_colour_question_gets_only_matching_varieties_in_stock(client, model):
+    ask(client, "Посоветуйте что-нибудь сиреневое")
+    hint = hint_sent(model)
+    assert "Elegance Purple Majesty (королевская, сиреневая, 4500 ₸, 2 шт.)" in hint
+    assert "Angel Eyes Randy" in hint
+    assert "Decora Red" not in hint and "красная" not in hint  # the mistake the 3B model made
+
+
+def test_colour_and_type_are_combined(client, model):
+    ask(client, "Хочу белые розочки")
+    hint = hint_sent(model)
+    assert "Apple Blossom Rosebud" in hint
+    assert "Rosebud Supreme" not in hint  # red rosebud
+    assert "White Ivy" not in hint  # white, but not a rosebud
+
+
+def test_out_of_stock_and_missing_colours_are_named_honestly(client, model):
+    ask(client, "Белая звездчатая в наличии?")
+    assert "нет в наличии: Silver Glitter" in hint_sent(model)
+    model.clear()
+    ask(client, "Есть синие пеларгонии?")
+    assert "Таких сортов в каталоге нет" in hint_sent(model)
+
+
+@pytest.mark.parametrize("question", ["Почему желтеют листья?", "Как поливать?", "Жапырақтары неге сарғаяды?"])
+def test_care_questions_get_no_catalog_hint(client, model, question):
+    ask(client, question)
+    assert hint_sent(model) is None
+    assert model[0][-1]["content"] == question
+
+
+def test_kazakh_and_english_colours_are_recognised(client, model):
+    ask(client, "Ақ гүлдер бар ма?")
+    assert "Rocky Mountain White" in hint_sent(model)
+    model.clear()
+    ask(client, "Do you have red ivy?")
+    hint = hint_sent(model)
+    assert "Scarlet Ivy" in hint and "Pink Ivy" not in hint

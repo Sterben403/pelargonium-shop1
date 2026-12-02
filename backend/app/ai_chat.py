@@ -5,6 +5,7 @@ The system prompt carries the shop's own care guide, delivery terms and the live
 and recommend only varieties that exist. The answer is streamed to the widget as plain text.
 """
 import json
+import re
 import threading
 from collections.abc import Iterator
 from functools import lru_cache
@@ -111,6 +112,72 @@ def _close(iterator) -> None:
         close()  # ends the HTTP stream to the model
 
 
+# Word starts that name a colour or a flower type in a question (ru / kk / en); "=word" must be a whole word.
+# A small model mixes up colours when it picks from the whole catalog by itself, so the server
+# picks the matching varieties and hands the model only those.
+_COLOR_WORDS = {
+    "pink": ["розов", "малинов", "қызғылт", "pink"],
+    "red": ["красн", "=алая", "=алый", "=алые", "бордов", "қызыл", "=red", "scarlet", "burgundy"],
+    "white": ["бел", "=ақ", "white"],
+    "purple": ["сирен", "фиолет", "лилов", "лаванд", "күлгін", "purple", "violet", "lilac", "lavender"],
+    "salmon": ["лосос", "оранж", "корал", "персик", "албырт", "salmon", "orange", "coral", "peach"],
+    # colours pelargoniums don't come in: the model must say so instead of offering something else
+    "blue": ["синя", "сини", "синий", "синюю", "голуб", "көк", "=blue"],
+    "yellow": ["=желтая", "=желтые", "=желтый", "=желтую", "=сары", "yellow"],
+}
+_OTHER_COLORS = {"blue": "синяя", "yellow": "жёлтая"}
+_TYPE_WORDS = {
+    "zonal": ["зональ", "зоналды", "zonal"],
+    "rosebud": ["розобуд", "розебуд", "розочк", "раушан", "rosebud"],
+    "ivy": ["плющ", "ампель", "кашпо", "свисающ", "шырмауық", "=ivy", "hanging", "trailing"],
+    "star": ["звёздч", "звездч", "звезд", "жұлдыз", "stellar", "=star"],
+    "regal": ["королев", "корольдік", "regal"],
+    "angel": ["ангел", "анютин", "періште", "angel", "pansy"],
+}
+_LETTERS = "a-zа-яёәғқңөұүһі"
+
+
+def _mentioned(text: str, words: dict) -> set[str]:
+    text = text.lower().replace("ё", "е")
+    found = set()
+    for code, starts in words.items():
+        for start in starts:
+            whole = start.startswith("=")  # "=ақ": the whole word; otherwise a word start ("красн" → "красные")
+            start = start.lstrip("=").replace("ё", "е")
+            tail = rf"(?![{_LETTERS}])" if whole else ""
+            if re.search(rf"(?<![{_LETTERS}]){re.escape(start)}{tail}", text):
+                found.add(code)
+    return found
+
+
+def catalog_hint(question: str, varieties: list[Variety]) -> str | None:
+    """Varieties matching the colour/type named in the question, for the model only.
+
+    None when the question names no colour or type."""
+    colors, types = _mentioned(question, _COLOR_WORDS), _mentioned(question, _TYPE_WORDS)
+    if not colors and not types:
+        return None
+    _, _, type_names, shop_colors = _shop_texts()
+    color_names = {**_OTHER_COLORS, **shop_colors}
+    wanted = [", ".join(type_names[t].lower() for t in sorted(types)) if types else "",
+              ", ".join(color_names[c].lower() for c in sorted(colors)) if colors else ""]
+    matching = [v for v in varieties
+                if (not colors or v.color in colors) and (not types or v.type in types)]
+    in_stock = [v for v in matching if v.stock > 0]
+    head = ("[Справка магазина к этому вопросу, покупатель её не видит. Ищут: "
+            + " ".join(w for w in wanted if w) + ".] ")
+    if in_stock:
+        items = "; ".join(
+            f"{v.name} ({type_names.get(v.type, v.type).lower()}, {color_names.get(v.color, v.color).lower()}, "
+            f"{v.price} ₸, {v.stock} шт.)" for v in in_stock[:8])
+        return head + f"Подходящие сорта в наличии: {items}. Если советуешь сорта — только из этого списка."
+    if matching:
+        return head + ("Такие сорта есть в каталоге, но сейчас их нет в наличии: "
+                       + ", ".join(v.name for v in matching[:8])
+                       + ". Скажи об этом честно; сорта другого цвета или типа не выдавай за подходящие.")
+    return head + "Таких сортов в каталоге нет. Скажи об этом честно и не придумывай сорта."
+
+
 def answer(history: list[dict], varieties: list[Variety]) -> Iterator[str]:
     """Streams the reply to `history` (user/assistant turns, the last one from the user).
 
@@ -123,6 +190,9 @@ def answer(history: list[dict], varieties: list[Variety]) -> Iterator[str]:
         raise AIChatError("busy")
     messages = [{"role": "system", "content": system_prompt(varieties)}]
     messages += [{"role": m["role"], "content": m["content"][:MAX_MESSAGE]} for m in history[-MAX_TURNS:]]
+    hint = catalog_hint(messages[-1]["content"], varieties)
+    if hint:  # only for the model; the shopper's own chat history stays as they typed it
+        messages[-1] = {**messages[-1], "content": messages[-1]["content"] + "\n\n" + hint}
     pieces = _stream_model(messages)
     try:
         first = next(pieces, None)
