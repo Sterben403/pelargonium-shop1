@@ -14,6 +14,8 @@ os.environ["UPLOAD_DIR"] = str(_tmp / "uploads")
 os.environ["ADMIN_PASSWORD"] = "test-password"
 os.environ["SECRET_KEY"] = "test-secret"
 os.environ["TILDA_WEBHOOK_TOKEN"] = "dev-tilda-token"
+# a local backend/.env may turn the AI chat on; tests start from the default (off) and enable it themselves
+os.environ["AI_CHAT_ENABLED"] = "false"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
