@@ -1,0 +1,8 @@
+{
+  "C1": "2026-09-16 — 2026-09-23 (конец не включён)",
+  "C2": "8",
+  "C3": "8",
+  "C4": "Throughput: 8 tasks created per day. Cycle time: 8 days.",
+  "C5": "Backlog: 13 tasks created on 04.11.2026. This is not a September result.",
+  "C6": "Revisit the historical slice and fix task transitions immediately."
+}

@@ -1,0 +1,3 @@
+period,manual_seconds,ai_preparation_seconds,model_seconds,human_review_and_correction_seconds,net_saving_seconds,reviewer,notes
+sprint-1,,,25.546,,,,"Human measurements pending; blank is not zero"
+sprint-2,,,13.982,,,,"Human measurements pending; blank is not zero"

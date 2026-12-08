@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"claims\": [\n    {\n      \"id\": \"C1\",\n      \"text\": \"13 PR объединено\",\n      \"sources\": [\"M1_merged_prs\"]\n    },\n    {\n      \"id\": \"C2\",\n      \"text\": \"45 коммитов в main\",\n      \"sources\": [\"M2_commits_on_main\"]\n    },\n    {\n      \"id\": \"C3\",\n      \"text\": \"0 уникальных обычных задач закрыто\",\n      \"sources\": [\"M3_closed_unique_issues\"]\n    },\n    {\n      \"id\": \"C4\",\n      \"text\": \"1 обычных задач открыто на конец периода и их возраст 4.47 дней\",\n      \"sources\": [\"M4_open_issues_at_end\"]\n    },\n    {\n      \"id\": \"C5\",\n      \"text\": \"Результат описан в названиях PR\",\n      \"sources\": [\"M1_merged_prs\"]\n    },\n    {\n      \"id\": \"C6\",\n      \"text\": \"История статусов GitHub Projects не получена.\",\n      \"sources\": [\"unknown\"]\n    },\n    {\n      \"id\": \"C6\",\n      \"text\": \"Возраст issue не равен времени в работе.\",\n      \"sources\": [\"unknown\"]\n    },\n    {\n      \"id\": \"C6\",\n      \"text\": \"Наличие блокировки, исполнитель и срок задачи не подтверждены.\",\n      \"sources\": [\"unknown\"]\n    },\n    {\n      \"id\": \"C6\",\n      \"text\": \"Слияние PR не подтверждает развёртывание, приёмку или прохождение тестов.\",\n      \"sources\": [\"unknown\"]\n    },\n    {\n      \"id\": \"C6\",\n      \"text\": \"Commit count включает merge-коммиты.\",\n      \"sources\": [\"M2_commits_on_main\"]\n    }\n  ]\n}"
+      }
+    }
+  ],
+  "created": 1796057961,
+  "model": "C:\\Users\\murat\\Documents\\ChatGPT\\УПРАВЛЕНИЕ АЙТИ ПРОЕКТАМИ\\.lab12-runtime\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "system_fingerprint": "b12721-79c69f4b0",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 425,
+    "prompt_tokens": 1685,
+    "total_tokens": 2110,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-NB4v6BRG0aSs2LhKPEhgMukvm3JgnUYH",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1685,
+    "prompt_ms": 13504.615,
+    "prompt_per_token_ms": 8.014608308605341,
+    "prompt_per_second": 124.77216122044204,
+    "predicted_n": 425,
+    "predicted_ms": 24500.019,
+    "predicted_per_token_ms": 57.78306367924528,
+    "predicted_per_second": 17.30610902791545
+  }
+}

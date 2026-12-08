@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"C1\": \"2026-09-23 — 2026-10-01 (конец не включён)\",\n  \"C2\": \"12\",\n  \"C3\": \"20\",\n  \"C4\": \" throughput: 12/8 = 1.5 задач/сутки, cycle time: 85%\",\n  \"C5\": \"Backlog не велся из-за #11 Done, 2 In Progress, 3 Ready и 7 Backlog.\",\n  \"C6\": \"Рекомендация: Сверить исторический срез и фиксировать переходы задач сразу.\"\n}"
+      }
+    }
+  ],
+  "created": 1796058055,
+  "model": "C:\\Users\\murat\\Documents\\ChatGPT\\УПРАВЛЕНИЕ АЙТИ ПРОЕКТАМИ\\.lab12-runtime\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "system_fingerprint": "b12721-79c69f4b0",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 154,
+    "prompt_tokens": 882,
+    "total_tokens": 1036,
+    "prompt_tokens_details": {
+      "cached_tokens": 385
+    }
+  },
+  "id": "chatcmpl-H83WGXHbvCQNEnt1N5aXi4jpwSIGMAhO",
+  "timings": {
+    "cache_n": 385,
+    "prompt_n": 497,
+    "prompt_ms": 4040.151,
+    "prompt_per_token_ms": 8.129076458752515,
+    "prompt_per_second": 123.01520413469694,
+    "predicted_n": 154,
+    "predicted_ms": 9930.404,
+    "predicted_per_token_ms": 64.90460130718955,
+    "predicted_per_second": 15.407228144997928
+  }
+}

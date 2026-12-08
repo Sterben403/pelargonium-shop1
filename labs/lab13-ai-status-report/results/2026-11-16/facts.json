@@ -1,0 +1,332 @@
+{
+  "period": "2026-11-16 — 2026-11-23 (конец не включён, UTC+05:00)",
+  "metrics": {
+    "M1_merged_prs": 13,
+    "M2_commits_on_main": 45,
+    "M3_closed_unique_issues": 0,
+    "M4_open_issues_at_end": 1
+  },
+  "merged_prs": [
+    {
+      "id": "PR-14",
+      "title": "#14 Выкладка на Render и Neon",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/14",
+      "merged_at": "2026-11-18T09:27:06Z"
+    },
+    {
+      "id": "PR-13",
+      "title": "#13 Памятка по уходу от владелицы",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/13",
+      "merged_at": "2026-11-18T08:40:33Z"
+    },
+    {
+      "id": "PR-12",
+      "title": "#12 Сайт в Docker для мониторинга",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/12",
+      "merged_at": "2026-11-18T08:22:27Z"
+    },
+    {
+      "id": "PR-10",
+      "title": "#10 Postmortem и runbook",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/10",
+      "merged_at": "2026-11-18T07:45:15Z"
+    },
+    {
+      "id": "PR-9",
+      "title": "#9 Сценарии UAT и протокол приёмки",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/9",
+      "merged_at": "2026-11-18T07:42:31Z"
+    },
+    {
+      "id": "PR-8",
+      "title": "#8 E2E-тесты Playwright",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/8",
+      "merged_at": "2026-11-18T07:40:08Z"
+    },
+    {
+      "id": "PR-7",
+      "title": "#7 Стратегия тестирования и нагрузочный тест",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/7",
+      "merged_at": "2026-11-18T07:32:16Z"
+    },
+    {
+      "id": "PR-6",
+      "title": "#6 Действия GitHub на Node 24",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/6",
+      "merged_at": "2026-11-18T07:13:02Z"
+    },
+    {
+      "id": "PR-5",
+      "title": "#5 Честная частота выпусков в DORA",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/5",
+      "merged_at": "2026-11-18T07:10:37Z"
+    },
+    {
+      "id": "PR-4",
+      "title": "#4 Релизный план под автоматический выпуск",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/4",
+      "merged_at": "2026-11-18T06:54:56Z"
+    },
+    {
+      "id": "PR-3",
+      "title": "#3 Пайплайн для кода, автоматический выпуск и DORA",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/3",
+      "merged_at": "2026-11-18T06:54:58Z"
+    },
+    {
+      "id": "PR-2",
+      "title": "#2 Сервер готов к выпуску в Docker",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/2",
+      "merged_at": "2026-11-18T06:54:58Z"
+    },
+    {
+      "id": "PR-1",
+      "title": "#1 Код бэкенда, виджета Тильды и кабинета",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/1",
+      "merged_at": "2026-11-18T06:54:58Z"
+    }
+  ],
+  "commit_evidence": [
+    {
+      "sha": "340a22988492020509c7e239e6252bc567dbb39f",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/340a22988492020509c7e239e6252bc567dbb39f",
+      "date": "2026-11-18T09:27:05Z"
+    },
+    {
+      "sha": "7985ae2d323cd919a67c8e54ce971e96fcce164e",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/7985ae2d323cd919a67c8e54ce971e96fcce164e",
+      "date": "2026-11-18T09:23:31Z"
+    },
+    {
+      "sha": "5422494f270e44518ee053d57f007a834a3ad22a",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/5422494f270e44518ee053d57f007a834a3ad22a",
+      "date": "2026-11-18T09:23:30Z"
+    },
+    {
+      "sha": "966394b8c17aa431a85bd9295064b2da24ec1995",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/966394b8c17aa431a85bd9295064b2da24ec1995",
+      "date": "2026-11-18T08:40:32Z"
+    },
+    {
+      "sha": "1f52e8ccf8973a8df57340c239667ceb04a18b2c",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/1f52e8ccf8973a8df57340c239667ceb04a18b2c",
+      "date": "2026-11-18T08:36:46Z"
+    },
+    {
+      "sha": "5408aed2eca3210edeff45a076bd4bb62d011c58",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/5408aed2eca3210edeff45a076bd4bb62d011c58",
+      "date": "2026-11-18T08:22:26Z"
+    },
+    {
+      "sha": "3c5f4ec4c733febb21540444c4315dc27a4cac74",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/3c5f4ec4c733febb21540444c4315dc27a4cac74",
+      "date": "2026-11-18T08:17:12Z"
+    },
+    {
+      "sha": "455052f6b23ce2aad98f540ffc6c9de07f813d52",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/455052f6b23ce2aad98f540ffc6c9de07f813d52",
+      "date": "2026-11-18T07:45:15Z"
+    },
+    {
+      "sha": "5c74964177a43b3fe20b8263d4fcf0221e2e06b5",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/5c74964177a43b3fe20b8263d4fcf0221e2e06b5",
+      "date": "2026-11-18T07:42:30Z"
+    },
+    {
+      "sha": "b7a2d4bc7ac55bdcda04e29a8c2d4382cbdf2feb",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/b7a2d4bc7ac55bdcda04e29a8c2d4382cbdf2feb",
+      "date": "2026-11-18T07:40:07Z"
+    },
+    {
+      "sha": "1d993f436a5d00af0dcbaf9ff43c5a84cc75d4e1",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/1d993f436a5d00af0dcbaf9ff43c5a84cc75d4e1",
+      "date": "2026-11-18T07:37:39Z"
+    },
+    {
+      "sha": "d6f1f94a60e20608afbf081c7d776a7f873683db",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/d6f1f94a60e20608afbf081c7d776a7f873683db",
+      "date": "2026-11-18T07:32:16Z"
+    },
+    {
+      "sha": "d3f207dcaa72eb77e850b601f1d32de8a6e3d8b2",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/d3f207dcaa72eb77e850b601f1d32de8a6e3d8b2",
+      "date": "2026-11-18T07:29:11Z"
+    },
+    {
+      "sha": "a99879e8fb0a053a97e8621d17c46f9da838548e",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/a99879e8fb0a053a97e8621d17c46f9da838548e",
+      "date": "2026-11-18T07:28:27Z"
+    },
+    {
+      "sha": "490a294537e1796e4b842f622d6847268e450c9b",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/490a294537e1796e4b842f622d6847268e450c9b",
+      "date": "2026-11-18T07:26:36Z"
+    },
+    {
+      "sha": "58bd96f32721f9157e020f524d8f0ac59cfa5108",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/58bd96f32721f9157e020f524d8f0ac59cfa5108",
+      "date": "2026-11-18T07:26:26Z"
+    },
+    {
+      "sha": "6b27b158104619d735db9d82ec366eb4751d28b7",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/6b27b158104619d735db9d82ec366eb4751d28b7",
+      "date": "2026-11-18T07:13:01Z"
+    },
+    {
+      "sha": "090dad66ed772545bb4f3c04e41c566b7e52e402",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/090dad66ed772545bb4f3c04e41c566b7e52e402",
+      "date": "2026-11-18T07:10:36Z"
+    },
+    {
+      "sha": "e102bfe6908f9c34513ded215b0f015f5a715ba5",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/e102bfe6908f9c34513ded215b0f015f5a715ba5",
+      "date": "2026-11-18T07:07:36Z"
+    },
+    {
+      "sha": "17b30e12ae6fe21818a61a5e05bcba0451f9710f",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/17b30e12ae6fe21818a61a5e05bcba0451f9710f",
+      "date": "2026-11-18T07:07:06Z"
+    },
+    {
+      "sha": "e59d3e5c5d77e269061c86feb47e990d09de2949",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/e59d3e5c5d77e269061c86feb47e990d09de2949",
+      "date": "2026-11-18T06:54:56Z"
+    },
+    {
+      "sha": "b83e7f9013dc0d500d90949da0c097d131e548c3",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/b83e7f9013dc0d500d90949da0c097d131e548c3",
+      "date": "2026-11-18T06:48:17Z"
+    },
+    {
+      "sha": "3fc0104b3e2e96bf53d74f057f30b44b0748c825",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/3fc0104b3e2e96bf53d74f057f30b44b0748c825",
+      "date": "2026-11-18T06:46:01Z"
+    },
+    {
+      "sha": "8483d2c344c3c9b51c7295dcc15d6f0d5b1c7464",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/8483d2c344c3c9b51c7295dcc15d6f0d5b1c7464",
+      "date": "2026-11-18T06:46:01Z"
+    },
+    {
+      "sha": "52c6d36549014104d858041395c157703c985893",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/52c6d36549014104d858041395c157703c985893",
+      "date": "2026-11-18T06:40:33Z"
+    },
+    {
+      "sha": "a7cc9395a91ee1ee89c59a83d29f5d286be780f7",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/a7cc9395a91ee1ee89c59a83d29f5d286be780f7",
+      "date": "2026-11-18T06:38:46Z"
+    },
+    {
+      "sha": "c0c9e529676b95ca9d87da6789ee6c075f237be2",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/c0c9e529676b95ca9d87da6789ee6c075f237be2",
+      "date": "2026-11-18T06:38:32Z"
+    },
+    {
+      "sha": "4b9b1a3e77976cff0c37fba5ac8cd7f38def61dc",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/4b9b1a3e77976cff0c37fba5ac8cd7f38def61dc",
+      "date": "2026-11-18T06:38:32Z"
+    },
+    {
+      "sha": "f5e0c2988af612b1ac659226539b53793ff3915a",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/f5e0c2988af612b1ac659226539b53793ff3915a",
+      "date": "2026-11-18T06:27:23Z"
+    },
+    {
+      "sha": "6ce37bee33611ca6b58cee0ebf07ccacedcb2dd1",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/6ce37bee33611ca6b58cee0ebf07ccacedcb2dd1",
+      "date": "2026-11-18T06:27:22Z"
+    },
+    {
+      "sha": "8b21ccd3d5e18cf1da1f63efbf5bcdc6c7050971",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/8b21ccd3d5e18cf1da1f63efbf5bcdc6c7050971",
+      "date": "2026-11-18T06:27:18Z"
+    },
+    {
+      "sha": "f484bab83023277159a06da484c0061de0829733",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/f484bab83023277159a06da484c0061de0829733",
+      "date": "2026-11-18T06:25:06Z"
+    },
+    {
+      "sha": "3972d96e3a8394f8b6402f102b1a38b30126868d",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/3972d96e3a8394f8b6402f102b1a38b30126868d",
+      "date": "2026-11-18T06:23:30Z"
+    },
+    {
+      "sha": "22aef60e6c4bc59c8b20ee6d043c0afd11e10494",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/22aef60e6c4bc59c8b20ee6d043c0afd11e10494",
+      "date": "2026-11-18T06:22:27Z"
+    },
+    {
+      "sha": "80e1b881e37e7219a10ede86067e0e0d54b88b57",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/80e1b881e37e7219a10ede86067e0e0d54b88b57",
+      "date": "2026-11-18T06:21:02Z"
+    },
+    {
+      "sha": "642117911e095042b7fb678aa32605a90ca27211",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/642117911e095042b7fb678aa32605a90ca27211",
+      "date": "2026-11-18T06:21:02Z"
+    },
+    {
+      "sha": "6c51f267009d04b6e79d28ecb7eb5233b28375dc",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/6c51f267009d04b6e79d28ecb7eb5233b28375dc",
+      "date": "2026-11-18T06:11:41Z"
+    },
+    {
+      "sha": "79ad4acce0256702c309a63526aeb3771eb0bd18",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/79ad4acce0256702c309a63526aeb3771eb0bd18",
+      "date": "2026-11-18T06:11:41Z"
+    },
+    {
+      "sha": "c72ed744316d0a292678d801a174fff94df0a760",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/c72ed744316d0a292678d801a174fff94df0a760",
+      "date": "2026-11-18T06:11:41Z"
+    },
+    {
+      "sha": "b214664ca1f48dd0b21ab55e737134d01e53adf7",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/b214664ca1f48dd0b21ab55e737134d01e53adf7",
+      "date": "2026-11-18T06:11:41Z"
+    },
+    {
+      "sha": "b6a354989913487b6b6d94f7f37f943f476b338c",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/b6a354989913487b6b6d94f7f37f943f476b338c",
+      "date": "2026-11-18T06:11:40Z"
+    },
+    {
+      "sha": "ea4dc4d2d6a815774930ec84bcd91dbafa10a96b",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/ea4dc4d2d6a815774930ec84bcd91dbafa10a96b",
+      "date": "2026-11-18T06:11:40Z"
+    },
+    {
+      "sha": "9de5b0c94b120d96e4b6207329cb84dc681fa1f4",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/9de5b0c94b120d96e4b6207329cb84dc681fa1f4",
+      "date": "2026-11-18T06:11:40Z"
+    },
+    {
+      "sha": "3f01efd87f25cb007f81f943da5dfc467f52ff8c",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/3f01efd87f25cb007f81f943da5dfc467f52ff8c",
+      "date": "2026-11-18T06:11:40Z"
+    },
+    {
+      "sha": "c52e31050175dace2a20f095b2ef680c9483edd5",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/c52e31050175dace2a20f095b2ef680c9483edd5",
+      "date": "2026-11-18T06:11:40Z"
+    }
+  ],
+  "closed_issue_ids": [],
+  "open_issues": [
+    {
+      "id": "ISSUE-11",
+      "title": "[TASK] Монитор /api/health в Uptime Kuma с уведомлением в Telegram",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/issues/11",
+      "age_days": 4.47
+    }
+  ],
+  "unknown": [
+    "История статусов GitHub Projects не получена.",
+    "Возраст issue не равен времени в работе.",
+    "Наличие блокировки, исполнитель и срок задачи не подтверждены.",
+    "Слияние PR не подтверждает развёртывание, приёмку или прохождение тестов."
+  ],
+  "rules": "Не складывать PR и issues. Closed issues не равны throughput доски. Commit count включает merge-коммиты."
+}

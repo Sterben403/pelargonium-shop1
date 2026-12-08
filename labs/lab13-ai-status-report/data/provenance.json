@@ -1,0 +1,12 @@
+{
+  "repository": "Sterben403/pelargonium-shop1",
+  "fetched_at": "2026-11-30T16:58:43.649278+00:00",
+  "fetch_seconds": 12.734,
+  "pagination": "all pages via Link",
+  "sha256": {
+    "commits.json": "10c6b52021ef017df5c0fe33f74b38f2be7c9c85f4f1f24ac9942d5d88ce0548",
+    "events.json": "98b1aebcb0f4bcc0e64d401e26a35442878aa544dc59c64318523614ee0b4c2d",
+    "issues.json": "61e401da79bdb4475aa68ef8c228138a992546d578b910c65a3f50935433833b",
+    "pulls.json": "a752bf22f3043554c96efd4685bdd155b60530dca6d63fdf54088898ecc758b1"
+  }
+}

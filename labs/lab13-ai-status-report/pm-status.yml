@@ -1,0 +1,35 @@
+# Copy to .github/workflows/pm-status.yml after reviewing the instructions.
+# This file has NOT been installed or enabled on GitHub.
+name: PM status draft
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1' # Monday 09:17 UTC+05:00
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and start local Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:11434/api/tags && break || sleep 2; done
+          ollama pull qwen2.5:1.5b
+      - name: Generate previous week draft
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 lab13/pm_report.py --fetch --start "$(date -u -d 'last monday' +%F)" --weeks 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pm-status-draft
+          path: |
+            lab13/results/
+            lab13/data/provenance.json
+          retention-days: 14

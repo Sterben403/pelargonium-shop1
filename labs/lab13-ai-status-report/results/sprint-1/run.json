@@ -1,0 +1,20 @@
+{
+  "provider": "llama",
+  "model": "qwen2.5-1.5b-instruct",
+  "seconds": 25.546,
+  "tokens": {
+    "completion_tokens": 133,
+    "prompt_tokens": 809,
+    "total_tokens": 942,
+    "prompt_tokens_details": {
+      "cached_tokens": 24
+    }
+  },
+  "prompt_version": "1.0",
+  "temperature": 0,
+  "seed": 13,
+  "completed_at": "2026-11-30T17:00:41.926882+00:00",
+  "human_review": "pending",
+  "human_manual_baseline_seconds": null,
+  "human_review_seconds": null
+}
