@@ -40,6 +40,7 @@ GitHub Actions проверяет Markdown, запускает автомати�
 - [Релизный план и откат](docs/release-plan.md)
 - [Разработка и запуск](docs/development.md)
 - [Сайт в Тильде](TILDA.md)
+- [Скрипты лабораторных ЛЗ 13 и ЛЗ 14](labs/README.md)
 
 ## Команда
 

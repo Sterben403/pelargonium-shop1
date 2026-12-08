@@ -1,0 +1,77 @@
+{
+  "period": "2026-11-23 — 2026-11-30 (конец не включён, UTC+05:00)",
+  "metrics": {
+    "M1_merged_prs": 3,
+    "M2_commits_on_main": 6,
+    "M3_closed_unique_issues": 0,
+    "M4_open_issues_at_end": 1
+  },
+  "merged_prs": [
+    {
+      "id": "PR-17",
+      "title": "Умный подбор с ИИ в каталоге (выключен на хостинге)",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/17",
+      "merged_at": "2026-11-25T12:52:45Z"
+    },
+    {
+      "id": "PR-16",
+      "title": "\"ЛЗ 12: локальная демо-страница ИИ-поиска для защиты",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/16",
+      "merged_at": "2026-11-25T12:27:57Z"
+    },
+    {
+      "id": "PR-15",
+      "title": "ЛЗ 12: оценка ИИ-поиска против текущего поиска по названию",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/pull/15",
+      "merged_at": "2026-11-25T12:15:22Z"
+    }
+  ],
+  "commit_evidence": [
+    {
+      "sha": "492803c3a715a68472b6fc93834bd83d555312fe",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/492803c3a715a68472b6fc93834bd83d555312fe",
+      "date": "2026-11-25T12:52:44Z"
+    },
+    {
+      "sha": "70e4a1352167451f0ec45f72a20ccb7a75e9a514",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/70e4a1352167451f0ec45f72a20ccb7a75e9a514",
+      "date": "2026-11-25T12:38:12Z"
+    },
+    {
+      "sha": "29e80e29632cc288dd898577afdd80aba8d060a2",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/29e80e29632cc288dd898577afdd80aba8d060a2",
+      "date": "2026-11-25T12:27:56Z"
+    },
+    {
+      "sha": "b40811421748bc7db51c439f3cdcccc94d326727",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/b40811421748bc7db51c439f3cdcccc94d326727",
+      "date": "2026-11-25T12:20:55Z"
+    },
+    {
+      "sha": "d1b04c208e5805b74c8d4f8c66470a38f665e23c",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/d1b04c208e5805b74c8d4f8c66470a38f665e23c",
+      "date": "2026-11-25T12:15:20Z"
+    },
+    {
+      "sha": "5f09459281d40dd8e0a3e6f88d20db81bc8f41d9",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/commit/5f09459281d40dd8e0a3e6f88d20db81bc8f41d9",
+      "date": "2026-11-25T12:08:35Z"
+    }
+  ],
+  "closed_issue_ids": [],
+  "open_issues": [
+    {
+      "id": "ISSUE-11",
+      "title": "[TASK] Монитор /api/health в Uptime Kuma с уведомлением в Telegram",
+      "url": "https://github.com/Sterben403/pelargonium-shop1/issues/11",
+      "age_days": 11.47
+    }
+  ],
+  "unknown": [
+    "История статусов GitHub Projects не получена.",
+    "Возраст issue не равен времени в работе.",
+    "Наличие блокировки, исполнитель и срок задачи не подтверждены.",
+    "Слияние PR не подтверждает развёртывание, приёмку или прохождение тестов."
+  ],
+  "rules": "Не складывать PR и issues. Closed issues не равны throughput доски. Commit count включает merge-коммиты."
+}

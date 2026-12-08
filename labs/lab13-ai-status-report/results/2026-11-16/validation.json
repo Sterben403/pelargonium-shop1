@@ -1,0 +1,8 @@
+{
+  "errors": [
+    "expected_six_claims",
+    "incorrect_claim_ids"
+  ],
+  "approved_for_sending": false,
+  "human_review": "pending"
+}
